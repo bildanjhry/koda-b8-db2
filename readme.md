@@ -4,29 +4,34 @@ Relasi dan Kardinalitas Entity untuk sistem e-Wallet
 
 ```mermaid
 erDiagram
-    USERS }o--||USERS_WALLET : Has
-    USERS }o--||USERS_HISTORIES : Has
+    USERS ||--||WALLET : Has
+    USERS ||--||USER_DETAILS : Has
     USERS {
+        int id PK
+        string password
+        string email
+        date created_at
+        date updated_at
+    }
+    USER_DETAILS {
         int id PK
         string name
         string address
         string phone
         date birth_date
         string password
-        date create_at
         string email
-        int isLogin
+        int status
+        date created_at
+        date updated_at
     }
-    USERS_WALLET{
-        int id_user FK
-        int id_wallet FK
-    }
-    WALLET}o--||USERS_WALLET : Contains
+  
     WALLET ||--o{HISTORIES: Contains
     WALLET{
         int id PK
         int total_values
-        date create_at
+        date created_at
+        date updated_at
     }
     HISTORIES {
         int id PK
@@ -39,11 +44,6 @@ erDiagram
     TRANSACTION_TYPES {
         int id PK
         int type
-        date create_at
-    }
-    USERS_HISTORIES ||--o{HISTORIES : Contains
-    USERS_HISTORIES {
-        int id_user FK
-        int id_histories FK
+        date created_at
     }
 ```
